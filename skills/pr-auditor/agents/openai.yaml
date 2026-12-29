@@ -1,0 +1,14 @@
+interface:
+  display_name: PR Auditor
+  short_description: Draft evidence-based PR comments with exact line numbers
+  default_prompt: Use $pr-auditor to review this branch against its target and draft
+    English inline comments for human selection. Do not edit or publish.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
