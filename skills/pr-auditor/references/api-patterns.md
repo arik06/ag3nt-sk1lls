@@ -1,6 +1,6 @@
 # API design review
 
-Evaluate all twelve against the changed server behavior. Check existing infrastructure and contracts first. Surface only evidence-backed improvements. Keep architectural expansions in a follow-up PR unless required for correctness.
+Evaluate all eleven against the changed server behavior. Check existing infrastructure and contracts first. Surface only evidence-backed improvements. Keep architectural expansions in a follow-up PR unless required for correctness.
 
 | # | Pattern | When to propose it and what to verify |
 |---|---|---|
@@ -15,6 +15,5 @@ Evaluate all twelve against the changed server behavior. Check existing infrastr
 | 9 | API Gateway | For duplicated entry policies across services, inspect the existing gateway. Check routing and access. Avoid adding infrastructure for one isolated route. |
 | 10 | Webhooks | For external event consumers, define delivery, signatures and deduplication. Test invalid signatures, repeats and delivery failures. |
 | 11 | Circuit Breaker | For cascading failures from unstable dependencies, inspect client timeouts and policy. Test opening, fast failure and controlled recovery. |
-| 12 | Filtering and Sorting (suggested addition) | For subsets or custom ordering, allow supported fields and stable order. Test invalid filters and consistency across pages. |
 
 Example: when order creation supports retries, the route receives the key, the service ensures one effect and the test simulates concurrent requests. Reuse existing error middleware. One endpoint change alone does not justify a gateway.

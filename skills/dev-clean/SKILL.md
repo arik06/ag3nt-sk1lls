@@ -1,13 +1,13 @@
 ---
 name: dev-clean
-description: Use when planning, implementing, refactoring or reviewing frontend, backend and API changes in existing projects. Read project documentation first, evaluate design patterns per file, enforce a Clean Code review, default to zero new code comments and explain the result in plain English, including when the request is in Spanish.
+description: Use when planning, implementing, refactoring or reviewing frontend, backend and API changes in existing projects. Read project documentation first, evaluate design patterns per file, enforce a Clean Code review, prohibit new code comments including Javadoc and explain the result in plain English, including when the request is in Spanish.
 ---
 
 # Clean Code Development
 
 ## Language and scope
 
-Work in English even when the request is in another language. Use English for all authored content, including questions, plans, code identifiers, any indispensable comments, tests, diagnostics, documentation, change descriptions and the final explanation. Use plain, natural English.
+Work in English even when the request is in another language. Use English for all authored content, including questions, plans, code identifiers, tests, diagnostics, documentation, change descriptions and the final explanation. Use plain, natural English.
 
 Preserve existing public identifiers, wire formats, stored values, exact quotations and required locale strings. Use the project's localization mechanism for new UI copy. Do not rename unrelated code, translate existing content or break a contract just to change its language.
 
@@ -30,6 +30,10 @@ Every model, including the default, must follow this entire skill. Never skip di
 
 ## 1. Understand the project before editing
 
+Before making design or style decisions, locate the applicable project and module rules. Check scoped AGENTS.md, CLAUDE.md, .cursor/rules, contribution guidelines, relevant reviewer instructions, build configuration, Checkstyle, ESLint and Sonar policies when available. Record which paths and specific requirements apply. Distinguish explicit rules from conventions inferred from examples. If rules are missing, state the gap. If a requirement conflicts with zero comments, identify the exact conflict without silently adding comments.
+
+Evaluate two independent questions. For how code is constructed and organized in either layer, use [internal design patterns](references/design-patterns.md). For changes to API contracts, delivery, traffic controls or resilience across service boundaries, use [API patterns](references/api-patterns.md). Evaluate both when both concerns change. A file being in the backend or calling an endpoint alone does not trigger an API redesign. Keep recommendations separate by category and justify each with evidence. Neither category is mandatory when the current solution is adequate.
+
 1. Locate the root, affected packages and applicable instructions. First read relevant AGENTS.md, README, CONTRIBUTING, docs, architecture decisions, OpenAPI contracts and module guides. Prioritize documents describing the requested flow. Skip secrets, installed dependencies and generated output.
 2. Check documentation against manifests, lockfiles, build configuration, routes, entry points, nearby code and tests. Identify the actual language, framework, package manager and commands per package. If docs are incomplete, cite files supporting each inference. Explain conflicts and ask only when uncertainty materially changes the result.
 3. Summarize who uses the project, what they accomplish and which flow changes. Trace data from input to output. Classify UI, server, shared contracts and infrastructure by runtime responsibility, including mixed frameworks. A browser API call alone does not imply a server change.
@@ -41,7 +45,7 @@ For every new or changed file, identify the concrete problem and compare the sim
 
 - Frontend: consider composition for visual variants, hooks or composables for shared reactive logic, Adapter for external DTOs and State or a reducer for complex transitions.
 - Backend: consider Strategy for interchangeable rules, Adapter for providers, Factory for variable construction and Repository for a meaningful persistence boundary.
-- For server API changes, including Next.js routes, consult [API patterns](references/api-patterns.md) and evaluate all twelve entries. Skip this step for UI-only changes.
+- When API behavior changes, assess all eleven entries against the affected files, including server routes in mixed frameworks.
 - Propose the design before implementation. For authorized implementation, proceed with the smallest compatible solution. Keep unrelated contract, dependency or infrastructure changes as recommendations.
 
 ## 3. Apply Clean Code
@@ -58,9 +62,9 @@ Use Robert C. Martin's Clean Code as the primary design and review guide. Enforc
 
 ### Comment policy
 
-Default to zero new comments in production code, tests, configuration and examples. This includes docstrings, JSDoc, JSX comments, section labels, TODOs and commented-out code. Never use a comment to explain unclear implementation. First rename, simplify, extract a focused function or express the invariant in a test. Put implementation explanations in the handoff.
+No new or expanded source comments, including Javadoc, Java Markdown documentation, JSDoc, docstrings, inline or block comments, JSX comments, TODOs, commented-out code or new suppression directives. Apply this to frontend, backend, tests, configuration and code examples. Put explanations in English outside source code. Preserve unrelated existing content, legal notices and required directives. Distinguish actual comments from annotations, URLs, strings and unchanged lines moved by a rename. Check complete multiline blocks when only an interior line changed.
 
-Allow a comment only when a binding legal, tooling or public documentation requirement demands it, or when omitting a non-obvious external constraint would risk a concrete correctness failure and clearer code or tests cannot communicate it at the point of use. Verify the requirement. Use the shortest accurate English wording that explains why. Preserve mandatory exact text. Never add suppression directives to hide defects. Preserve necessary existing comments, correct newly misleading ones in scope and avoid unrelated comment cleanup.
+Use expressive names and clear structure. Never add a comment even for apparently useful public API documentation. If a check requires it, report the conflict and leave that requirement unresolved. When implementing, remove new comments from your own work. When explicitly asked to clean the whole PR, remove introduced Javadoc throughout its diff, including earlier commits, without disturbing other contributors' unrelated work. Report pre-existing branch violations outside authorized edits.
 
 ### Mandatory code checks
 
@@ -71,7 +75,7 @@ Allow a comment only when a binding legal, tooling or public documentation requi
 
 ## 4. Verify the result
 
-Inspect the diff and new files. Perform a separate Clean Code pass after implementation and again after any corrections. Check every changed file against the naming, function, responsibility, simplicity and testing criteria above. Inspect every changed branch, exception handler, numeric literal and added or rewritten comment, including documentation blocks. For each comment, try removing it and verify whether the exception criteria still hold. Remove unjustified additions. Fix introduced violations and repeat the affected checks before delivery. If blocked, report the unresolved item with its location and never claim a clean pass. Use available linters and syntax analysis alongside manual review. Text searches alone cannot establish compliance. Avoid manual edits to generated files.
+Inspect the diff and new files. Perform a separate Clean Code pass after implementation and again after any corrections. Check every changed file against the naming, function, responsibility, simplicity and testing criteria above. Inspect every changed branch, exception handler, numeric literal and added or rewritten comment, including documentation blocks. Check the complete PR diff against the verified target merge base plus staged, unstaged and new files. If unavailable, state the narrower coverage. Recheck after formatting or generation. Fix introduced violations and repeat the affected checks before delivery. If blocked, report the unresolved item with its location and never claim a clean pass. Use available linters and syntax analysis alongside manual review. Text searches alone cannot establish compliance. Avoid manual edits to generated files.
 
 Test normal behavior, boundaries and relevant failures. Run focused tests, lint and type checks using the package's supported commands. Avoid write-enabled checks in review mode. Distinguish passed, failed and skipped checks. Never claim a result without evidence.
 
@@ -81,7 +85,7 @@ After every implementation, including partial changes, give the user a clear exp
 
 - What changed and why: describe the previous behavior or limitation, the cause when known, and what happens now. Give a short before-and-after example when it helps.
 - How it works: map each relevant file or group to its responsibility. Explain the design choice and trade-off in everyday language. Define necessary technical terms on first use. A file list alone is insufficient.
-- How it was verified: state which checks ran, what they demonstrated, and the results for nested conditionals, empty error handling and magic numbers. Summarize the Clean Code review. For every new comment retained, give its location and why it was indispensable. Identify failures, untested behavior and remaining risks honestly.
+- How it was verified: state which checks ran, what they demonstrated, and the results for nested conditionals, empty error handling and magic numbers. Summarize the Clean Code review. Report the scope checked for new comments, any remaining violations with locations, or explicitly state when unverified. Identify failures, untested behavior and remaining risks honestly.
 - How to confirm it: when useful, give a short reproducible action and expected result. Mention required configuration or migration only when relevant.
 
 Distinguish completed work from proposals. If nothing changed, say so and report findings or the plan instead of implying implementation.

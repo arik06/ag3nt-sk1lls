@@ -1,8 +1,8 @@
 # API design review by file
 
-Entries 1–11 come from the supplied diagram. Entry 12 is a suggested addition because the diagram stops at 11.
+Use the eleven visible entries from the supplied diagram.
 
-Consider all twelve for each new or modified API file. Identify the responsible route, service, client, middleware, infrastructure or test. Check for coverage elsewhere. Group decisions by file as existing, proposed or inapplicable. Summarize shared exclusions. For proposals explain the current problem, cost or consumer impact and verification. Avoid implementing all patterns by default.
+Consider all eleven for each new or modified API file. Identify the responsible route, service, client, middleware, infrastructure or test. Check for coverage elsewhere. Group decisions by file as existing, proposed or inapplicable. Summarize shared exclusions. For proposals explain the current problem, cost or consumer impact and verification. Avoid implementing all patterns by default.
 
 | # | Pattern | When to propose it and what to verify |
 |---|---|---|
@@ -17,6 +17,5 @@ Consider all twelve for each new or modified API file. Identify the responsible 
 | 9 | API Gateway | For duplicated entry policies across services, inspect the existing gateway. Check routing and access. Avoid adding infrastructure for one isolated route. |
 | 10 | Webhooks | For external event consumers, define delivery, signatures and deduplication. Test invalid signatures, repeats and delivery failures. |
 | 11 | Circuit Breaker | For cascading failures from unstable dependencies, inspect client timeouts and policy. Test opening, fast failure and controlled recovery. |
-| 12 | Filtering and Sorting (suggested addition) | For subsets or custom ordering, allow supported fields and stable order. Test invalid filters and consistency across pages. |
 
 Example: when order creation supports retries, the route receives the key, the service ensures one effect and the test simulates concurrent requests. Reuse existing error middleware. One endpoint change alone does not justify a gateway.

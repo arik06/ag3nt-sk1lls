@@ -10,7 +10,7 @@ Trace acceptance criteria through positive, negative and boundary cases. Check s
 
 Apply Robert C. Martin's Clean Code pragmatically. Look for misleading names, mixed abstraction levels, unrelated responsibilities, hidden mutations, duplication of domain rules, unused code, needless dependencies and speculative abstractions. Check nested conditionals, magic numbers and empty or error-swallowing handlers. Prefer guard clauses that preserve validation order, named domain values and explicit error handling. Explain the specific maintenance cost. Avoid arbitrary length thresholds or requiring a pattern by name.
 
-Recommend removing a comment only after reading adjacent code and confirming no useful information would disappear. In frontend code favor self-explanatory names and remove obvious narration. Inspect ESLint, Sonar, compiler and coverage directives against configuration. Preserve justified exceptions and never recommend removal solely because a directive is present. In backend code check business rationale, transaction boundaries, compatibility and external constraints first. Preserve essential context, public documentation and legal notices in either layer. If uncertain, omit the removal suggestion. Correct misleading explanations when deleting them would lose important context.
+Apply the zero-new-comments policy in SKILL.md to the complete review scope. Flag new Javadoc even if accurate. Preserve unrelated existing documentation and required directives. If a pre-existing suppression changes, verify the affected rule before suggesting a correction. Never suggest adding a code comment.
 
 ## Design, UI and services
 
